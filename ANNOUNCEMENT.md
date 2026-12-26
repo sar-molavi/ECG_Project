@@ -3,6 +3,8 @@
 You can now check your scores and hand in your project at **<https://rezacs.eu.pythonanywhere.com>**.
 Sign in with your group's access code, which you get separately. Share it only within your group.
 
+**Deadline: Friday 15 January 2027 at 23:59**, on both the website and Blackboard.
+
 ## Your group has 7 + 1 uploads
 
 | | 7 score checks | 1 final submission |
@@ -19,7 +21,7 @@ Files with format errors and exact repeats do not use up a try.
 1. Upload the zip on the **website** and press **Hand in**. You are done there when the page says *"We received your final submission"*.
 2. Upload **the same zip** on **Blackboard**.
 
-You need to do both before the project deadline. If you send a new version on the website, make sure that Blackboard has the same version. It is easiest to upload on Blackboard last, when your zip is final.
+You need to do both before the deadline. If you send a new version on the website, make sure that Blackboard has the same version. It is easiest to upload on Blackboard last, when your zip is final.
 
 ## Check your files first
 
