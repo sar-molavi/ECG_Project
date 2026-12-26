@@ -94,13 +94,13 @@ id,prob_normal,prob_NORM,prob_MI,prob_STTC,prob_CD,prob_HYP
 
 ### Where to submit: 7 score checks + 1 final submission
 
-Everything is uploaded at <https://rezacs.eu.pythonanywhere.com>. Sign in with your group's access code. **The site replaces the hand-in on Blackboard** that `problem.pdf` and the notebook still describe.
+Score checks and the final submission are uploaded at <https://rezacs.eu.pythonanywhere.com>. Sign in with your group's access code. **Hand in the final zip in both places: on the site and on Blackboard**, and make sure that it is the same file.
 
 | | 7 score checks | 1 final submission |
 |---|---|---|
 | What you upload | one prediction CSV at a time | one zip with report, predictions and code |
 | What you see | the scores on a random half of the test records (the same half every time) | a receipt, no score |
-| Does it count for the grade? | no, it is only feedback | **yes**, on the other half of the test records |
+| Does it count for the grade? | no, it is only feedback | **yes**, on all test records, including that half |
 | How often | 7 times per group in total | up to 3 times; the last one counts |
 
 Files with format errors, and exact repeats of a file, do not use up a try.
