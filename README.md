@@ -21,6 +21,7 @@ You may predict Task A directly or derive it from your Task B outputs. The full 
 | `ecg_data.py` | `load_split()`: loads a split from the compressed files |
 | `render_ecg.py` | Draws a recording as a paper-style ECG image, for the 2D CNN task (you may change it or write your own renderer) |
 | `check_submission.py` | Checks that a prediction CSV has the right format |
+| `check_zip.py` | Checks your final zip: structure, file names, size, and every prediction file |
 | `sample_submission.csv` | A correctly formatted (but useless) submission: every probability is 0.5 |
 
 ## Loading the data
@@ -73,10 +74,10 @@ CLASSES = ["NORM", "MI", "STTC", "CD", "HYP"]
 Y = np.array([[c in r["classes"] for c in CLASSES] for r in train], dtype=np.float32)  # (17084, 5)
 ```
 
-Requirements: Python 3.8+ with numpy and pandas (also for `check_submission.py`), pillow for `render_ecg.py`, and matplotlib for the notebook:
+Requirements: Python 3.9+ with numpy 1.26.1 or newer (older versions cannot open the data files) and pandas, also for the two checkers, pillow for `render_ecg.py`, and matplotlib for the notebook:
 
 ```bash
-pip install numpy pandas pillow matplotlib
+pip install "numpy>=1.26.1" pandas pillow matplotlib
 ```
 
 Only load pickle files from a source you trust; these are provided by the course.
@@ -91,7 +92,22 @@ id,prob_normal,prob_NORM,prob_MI,prob_STTC,prob_CD,prob_HYP
 
 `prob_normal` is your probability that the recording is normal (Task A); `prob_NORM` … `prob_HYP` are your five class probabilities (Task B). All values are in [0, 1]; they need not sum to 1. Name each file `groupNN_<method>.csv` (`NN` = your two-digit Blackboard group number), e.g. `group07_cnn1d.csv`.
 
-At the end, one group member uploads **one zip** on Blackboard:
+### Where to submit: 7 score checks + 1 final submission
+
+Everything is uploaded at <https://rezacs.eu.pythonanywhere.com>. Sign in with your group's access code. **The site replaces the hand-in on Blackboard** that `problem.pdf` and the notebook still describe.
+
+| | 7 score checks | 1 final submission |
+|---|---|---|
+| What you upload | one prediction CSV at a time | one zip with report, predictions and code |
+| What you see | the scores on a random half of the test records (the same half every time) | a receipt, no score |
+| Does it count for the grade? | no, it is only feedback | **yes**, on the other half of the test records |
+| How often | 7 times per group in total | up to 3 times; the last one counts |
+
+Files with format errors, and exact repeats of a file, do not use up a try.
+
+### The final zip
+
+One group member hands in **one zip** (at most 20 MB) for the group:
 
 ```
 group07.zip
@@ -104,10 +120,18 @@ group07.zip
                      (no data, no model checkpoints; under 50 MB unzipped)
 ```
 
-Check every prediction file before adding it to the zip (it must print `OK`):
+Check every prediction file before you upload it or add it to the zip (it must print `OK`):
 
 ```bash
 python check_submission.py group07_cnn1d.csv
 ```
+
+Then check the finished zip. The site runs the same check, so a zip of your own group that prints `OK` here is accepted there:
+
+```bash
+python check_zip.py group07.zip
+```
+
+*Problems* must be fixed. *Warnings*, such as a missing method, do not stop you from handing in, but look at them first: a method without a prediction file gets no points. Only files in `predictions/` are graded, at most 20 of them, and one per method.
 
 Follow the file names and the zip structure above exactly. See `problem.pdf` for details.

@@ -14,6 +14,8 @@ import argparse
 import csv
 import gzip
 import io
+import itertools
+import os
 import pickle
 import sys
 
@@ -23,6 +25,8 @@ import pandas as pd
 CLASSES = ["NORM", "MI", "STTC", "CD", "HYP"]
 PROB_COLUMNS = ["prob_normal"] + [f"prob_{c}" for c in CLASSES]
 COLUMNS = ["id"] + PROB_COLUMNS
+MAX_LINES = 100_000
+TEST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "test.pkl.gz")
 
 
 def _examples(values):
@@ -36,21 +40,32 @@ def _read_rows(source):
             source.seek(0)
         text = source.read()
         text = text.decode("utf-8-sig") if isinstance(text, bytes) else text
+        text = text.replace("\r\n", "\n").replace("\r", "\n")      # as open() does for a path
     else:
         with open(source, encoding="utf-8-sig") as f:
             text = f.read()
-    return list(csv.reader(io.StringIO(text.lstrip("\ufeff"))))
+    # Stop early in files with far too many lines; check() reports them.
+    return list(itertools.islice(csv.reader(io.StringIO(text.lstrip("\ufeff"))), MAX_LINES))
 
 
 def check(path, test_ids):
     """Check one prediction CSV (a path or an open file). Return a list of problems."""
     try:
         rows = _read_rows(path)
+    except UnicodeDecodeError:
+        return ["this is not a UTF-8 text file; save it as CSV with encoding UTF-8"]
     except Exception as e:  # unreadable or unparsable file
         return [f"cannot read file: {e}"]
+    if len(rows) > 2 * len(test_ids) + 10:
+        return [f"the file has too many lines; it needs one header line and {len(test_ids)} records"]
     if not rows or rows[0] != COLUMNS:
         got = ",".join(rows[0]) if rows else "an empty file"
-        return [f"first line must be exactly '{','.join(COLUMNS)}', got {got}"]
+        hint = ""
+        if rows and rows[0][1:] == COLUMNS:
+            hint = ". Remove the extra first column: with pandas, use to_csv(..., index=False)"
+        elif rows and ";" in got:
+            hint = ". Separate the columns with commas, not semicolons, and write decimals with a point"
+        return [f"first line must be exactly '{','.join(COLUMNS)}', got {got[:200]}{hint}"]
     bad = [i + 1 for i, r in enumerate(rows) if len(r) != len(COLUMNS) and r != []]
     if bad:
         return [f"every line must have exactly {len(COLUMNS)} fields; lines {bad[:3]} do not "
@@ -68,7 +83,9 @@ def check(path, test_ids):
     for col in PROB_COLUMNS:
         p = pd.to_numeric(sub[col], errors="coerce").to_numpy(float)
         if not np.isfinite(p).all():
-            problems.append(f"{col} contains empty, non-numeric, NaN or infinite values")
+            example = sub[col][~np.isfinite(p)].iloc[0]
+            hint = "; write decimals with a point, not a comma" if "," in example else ""
+            problems.append(f"{col} contains empty, non-numeric, NaN or infinite values, e.g. '{example[:20]}'{hint}")
         elif ((p < 0) | (p > 1)).any():
             problems.append(f"{col} must be between 0 and 1")
     return problems
@@ -91,7 +108,7 @@ def load_test_ids(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("submission", help="a prediction .csv file")
-    ap.add_argument("--test", default="data/test.pkl.gz", help="the test data file")
+    ap.add_argument("--test", default=TEST_FILE, help="the test data file")
     args = ap.parse_args()
     test_ids = load_test_ids(args.test)
     problems = check(args.submission, test_ids)
