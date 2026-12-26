@@ -94,7 +94,7 @@ id,prob_normal,prob_NORM,prob_MI,prob_STTC,prob_CD,prob_HYP
 
 ### Where to submit: 7 score checks + 1 final submission
 
-Everything is uploaded at <https://rezacs.eu.pythonanywhere.com>. Sign in with your group's access code. **The site replaces the hand-in on Blackboard** that `problem.pdf` and the notebook still describe.
+Score checks and the final submission are uploaded at <https://rezacs.eu.pythonanywhere.com>. Sign in with your group's access code. **Hand in the final zip in both places: on the site and on Blackboard**, and make sure that it is the same file.
 
 | | 7 score checks | 1 final submission |
 |---|---|---|
