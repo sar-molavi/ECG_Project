@@ -3,7 +3,7 @@
 You can now check your scores and hand in your project at **<https://rezacs.eu.pythonanywhere.com>**.
 Sign in with your group's access code, which you get separately. Share it only within your group.
 
-**Deadline: Friday 15 January 2027 at 23:59**, on both the website and Blackboard.
+**Deadline: Wednesday 13 January 2027 at 23:59**, on both the website and Blackboard.
 
 ## Your group has 7 score checks + 1 final submission
 

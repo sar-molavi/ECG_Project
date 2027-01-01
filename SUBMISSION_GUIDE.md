@@ -1,6 +1,6 @@
 # What to hand in, step by step
 
-**Deadline: Friday 15 January 2027 at 23:59, in both places:**
+**Deadline: Wednesday 13 January 2027 at 23:59, in both places:**
 
 1. the project website, <https://rezacs.eu.pythonanywhere.com>
 2. Blackboard
