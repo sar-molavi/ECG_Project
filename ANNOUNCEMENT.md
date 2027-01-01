@@ -5,16 +5,20 @@ Sign in with your group's access code, which you get separately. Share it only w
 
 **Deadline: Friday 15 January 2027 at 23:59**, on both the website and Blackboard.
 
-## Your group has 7 + 1 uploads
+## Your group has 7 score checks + 1 final submission
 
-| | 7 score checks | 1 final submission |
+**The 7 score checks are for the whole group and all your models together, not 7 per model.** Plan them: for example, one check for each required model and two to spare.
+
+| | 7 score checks in total | 1 final submission |
 |---|---|---|
-| What you upload | one prediction CSV at a time | one zip with your report, predictions and code |
+| What you upload | one prediction CSV at a time, from any model | one zip with your report, predictions and code |
 | What you see | your AUC for Task A and Task B | a receipt, no score |
 | Is it graded? | No, it is only feedback | **Yes**, on all test records |
-| How often | 7 times in total for the group | up to 3 times; the last one counts |
+| How often | 7 times in total, for all models together | up to 3 times; the last one counts |
 
-Files with format errors and exact repeats do not use up a try.
+- Every file you confirm uses a score check, **also if you check the same file again**.
+- Files with format errors and cancelled files do not use one.
+- You do not choose a model type on the website. In the final zip, the file names show it, for example `group07_cnn1d.csv`.
 
 ## Hand in the final zip in both places
 
@@ -38,8 +42,9 @@ You need Python 3.9+ and numpy 1.26.1 or newer. If you see `No module named 'num
 
 ## What the scores mean
 
-- Score checks use a random half of the test records, the same half every time. Your final submission is graded on **all test records**, including that half.
+- Every score check uses a **new random half** of the test records. Your final submission is graded on **all test records**.
 - The score is an estimate, not your grade. The difference is usually less than 0.01, but it can be larger.
+- The same file gets a slightly different score each time. A small difference between two files, about 0.02 or less, may be chance.
 - Choose your models on the **validation set**. Use a score check when you have finished choosing a model.
 
 If something does not work, ask your lab teacher.

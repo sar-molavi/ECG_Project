@@ -92,18 +92,18 @@ id,prob_normal,prob_NORM,prob_MI,prob_STTC,prob_CD,prob_HYP
 
 `prob_normal` is your probability that the recording is normal (Task A); `prob_NORM` … `prob_HYP` are your five class probabilities (Task B). All values are in [0, 1]; they need not sum to 1. Name each file `groupNN_<method>.csv` (`NN` = your two-digit Blackboard group number), e.g. `group07_cnn1d.csv`.
 
-### Where to submit: 7 score checks + 1 final submission
+### Where to submit: 7 score checks in total + 1 final submission
 
 Score checks and the final submission are uploaded at <https://rezacs.eu.pythonanywhere.com>. Sign in with your group's access code. **Hand in the final zip in both places: on the site and on Blackboard**, and make sure that it is the same file. **Deadline: Friday 15 January 2027 at 23:59.**
 
-| | 7 score checks | 1 final submission |
+| | 7 score checks in total | 1 final submission |
 |---|---|---|
-| What you upload | one prediction CSV at a time | one zip with report, predictions and code |
-| What you see | the scores on a random half of the test records (the same half every time) | a receipt, no score |
-| Does it count for the grade? | no, it is only feedback | **yes**, on all test records, including that half |
-| How often | 7 times per group in total | up to 3 times; the last one counts |
+| What you upload | one prediction CSV at a time, from any model | one zip with report, predictions and code |
+| What you see | the scores on a random half of the test records (a new half every time) | a receipt, no score |
+| Does it count for the grade? | no, it is only feedback | **yes**, on all test records |
+| How often | 7 times per group in total, **not per model** | up to 3 times; the last one counts |
 
-Files with format errors, and exact repeats of a file, do not use up a try.
+Every file you confirm uses a score check, also if you check the same file again. Files with format errors and cancelled files do not. You do not choose a model type on the site; in the final zip, the file names show it.
 
 ### The final zip
 
