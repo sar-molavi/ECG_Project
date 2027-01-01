@@ -22,6 +22,8 @@ Sign in with your group's access code, which you get separately. Share it only w
 
 ## Hand in the final zip in both places
 
+**[SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md) shows step by step what goes in the zip and how to make it.** In short:
+
 1. Upload the zip on the **website** and press **Hand in**. You are done there when the page says *"We received your final submission"*.
 2. Upload **the same zip** on **Blackboard**.
 

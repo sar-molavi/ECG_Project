@@ -20,6 +20,7 @@ You may predict Task A directly or derive it from your Task B outputs. The full 
 | `data/test.pkl.gz` | 2,158 recordings **without labels** (you submit predictions for these) |
 | `ecg_data.py` | `load_split()`: loads a split from the compressed files |
 | `render_ecg.py` | Draws a recording as a paper-style ECG image, for the 2D CNN task (you may change it or write your own renderer) |
+| **`SUBMISSION_GUIDE.md`** | **What to hand in and how, step by step, with a checklist** |
 | `check_submission.py` | Checks that a prediction CSV has the right format |
 | `check_zip.py` | Checks your final zip: structure, file names, size, and every prediction file |
 | `sample_submission.csv` | A correctly formatted (but useless) submission: every probability is 0.5 |
@@ -83,6 +84,8 @@ pip install "numpy>=1.26.1" pandas pillow matplotlib
 Only load pickle files from a source you trust; these are provided by the course.
 
 ## Submission
+
+**[SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md) takes you through everything step by step.** This is the short version.
 
 Each prediction file is a CSV with exactly these seven columns and one row per test id:
 
